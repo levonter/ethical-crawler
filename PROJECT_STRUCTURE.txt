@@ -1,0 +1,90 @@
+ethical-crawler-mvp/
+│
+├── 📋 Documentation
+│   ├── README.md                    # Main project documentation
+│   ├── QUICKSTART.md                # 5-minute getting started guide
+│   ├── USAGE_EXAMPLES.md            # Detailed usage examples
+│   ├── ETHICAL_GUIDELINES.md        # Ethical scraping best practices
+│   └── PROJECT_STRUCTURE.txt        # This file
+│
+├── 🐍 API Server (Python/FastAPI)
+│   ├── main.py                      # FastAPI application
+│   ├── requirements.txt             # Python dependencies
+│   ├── Dockerfile                   # Container configuration
+│   └── README.md                    # Service documentation
+│
+├── 🟢 Scraper Engine (Node.js/TypeScript)
+│   ├── src/
+│   │   └── index.ts                 # Playwright-based scraper
+│   ├── package.json                 # Node.js dependencies
+│   ├── tsconfig.json                # TypeScript configuration
+│   ├── Dockerfile                   # Container configuration
+│   └── README.md                    # Service documentation
+│
+├── 🔵 Queue Service (Go)
+│   ├── main.go                      # Go queue & rate limiter
+│   ├── go.mod                       # Go dependencies
+│   ├── Dockerfile                   # Container configuration
+│   └── README.md                    # Service documentation
+│
+├── ⚙️  Shared Configuration
+│   └── config/
+│       ├── domains-whitelist.json   # Allowed domains
+│       └── rate-limits.json         # Rate limiting config
+│
+├── 🐳 Deployment
+│   ├── docker-compose.yml           # Multi-service orchestration
+│   ├── .env.example                 # Environment template
+│   └── Makefile                     # Build & run commands
+│
+└── 🛠️  Setup
+    ├── setup.sh                     # Automated setup script
+    └── .gitignore                   # Git ignore rules
+
+Components:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  API Server (Port 8000)
+   • REST API endpoints
+   • Job orchestration
+   • robots.txt validation
+   • Content extraction
+
+2️⃣  Scraper Engine (Port 8002)
+   • Playwright browser automation
+   • JavaScript rendering
+   • Screenshot capture
+   • HTML extraction
+
+3️⃣  Queue Service (Port 8001)
+   • URL queue management
+   • Rate limiting per domain
+   • Whitelist enforcement
+   • Request throttling
+
+4️⃣  Redis (Port 6379)
+   • Shared state
+   • Caching
+   • Job storage
+
+Features:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ robots.txt compliance
+✅ Domain whitelisting
+✅ Per-domain rate limiting
+✅ HTML → Markdown conversion
+✅ Screenshot capture
+✅ Link extraction
+✅ Background job processing
+✅ Docker support
+✅ Full API documentation
+
+Tech Stack:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Python 3.9+    → FastAPI, httpx, redis
+• Node.js 18+    → Playwright, Express, Turndown
+• Go 1.21+       → Fiber, go-redis
+• Redis          → State management
+• Docker         → Containerization

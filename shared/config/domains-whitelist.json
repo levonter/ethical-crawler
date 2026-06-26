@@ -1,0 +1,10 @@
+{
+  "allowed_domains": [
+    "example.com",
+    "httpbin.org",
+    "jsonplaceholder.typicode.com",
+    "books.toscrape.com"
+  ],
+  "description": "Only domains listed here can be scraped. Add your domains to this list.",
+  "updated_at": "2026-06-26"
+}

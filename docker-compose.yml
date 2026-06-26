@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  queue-service:
+    build:
+      context: ./queue-service
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - PORT=8001
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  scraper-engine:
+    build:
+      context: ./scraper-engine
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - PORT=8002
+      - QUEUE_SERVICE_URL=http://queue-service:8001
+    depends_on:
+      - redis
+      - queue-service
+    restart: unless-stopped
+    # Increase shared memory for Playwright
+    shm_size: '2gb'
+
+  api-server:
+    build:
+      context: ./api-server
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - PORT=8000
+      - QUEUE_SERVICE_URL=http://queue-service:8001
+      - SCRAPER_SERVICE_URL=http://scraper-engine:8002
+    depends_on:
+      - redis
+      - queue-service
+      - scraper-engine
+    restart: unless-stopped
+    volumes:
+      - ./shared/config:/app/config:ro
+
+volumes:
+  redis-data:

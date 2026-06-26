@@ -1,0 +1,10 @@
+{
+  "default_delay_ms": 1000,
+  "description": "Delay in milliseconds between requests to the same domain",
+  "per_domain": {
+    "example.com": 2000,
+    "books.toscrape.com": 1500
+  },
+  "max_concurrent_requests": 5,
+  "respect_retry_after": true
+}
